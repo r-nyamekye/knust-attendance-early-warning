@@ -1,0 +1,3 @@
+device_id=ESP32-01
+phase=alpha
+salt=CHANGE_ME_DATA_STEWARD_WRITES_32_HEX_CHARACTERS

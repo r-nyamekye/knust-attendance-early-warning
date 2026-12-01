@@ -1,0 +1,11 @@
+req_id,requirement,number,test_type,test,where
+R1,Taps logged against a manual roll,>= 95% of present students,F,Three-day bench run vs manual roll,Alpha
+R2,Tap response (tap to beep),< 500 ms,P,Stopwatch on 30 taps,Bench
+R3,Battery life,>= 10 hours of logging (CHECK),W,Full-day soak from full charge,Alpha
+R4,Clock drift,< 2 minutes over the study (CHECK),E,Compare RTC with a phone clock weekly,Alpha and beta
+R5,No raw UID stored,0 raw UIDs on the SD card,S,Search the card for known test UIDs,Bench
+R6,Survives a power cut,No lost or corrupted rows after the cut,F,Pull power during a tap burst then read the card,Alpha
+R7,Heat,Works for a full day in a closed lecture room,E,Soak test in the warmest room available,Alpha
+R8,Double taps,Same tag within 10 s counts once,F,Tap one tag 5 times,Bench
+R9,Phase tag on every row,100% of rows tagged,S,Check every file before analysis,Every SD collection
+R10,Cost,Within the approved budget (CHECK cedis),C,Receipts in the build log,G0

@@ -1,0 +1,23 @@
+# Private: never pushed
+00_admin/*
+!00_admin/README.md
+02_data/raw/*
+02_data/interim/*
+02_data/processed/*
+02_data/synthetic/*
+02_data/expert/*
+02_data/human/*
+!02_data/**/.gitkeep
+*.key
+.env
+*token*
+# Generated
+05_experiments/models/
+__pycache__/
+.pytest_cache/
+*.pyc
+.ipynb_checkpoints/
+
+# Device secrets: the real config.txt holds the salt
+08_device/**/config.txt
+config.txt

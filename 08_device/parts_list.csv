@@ -1,0 +1,12 @@
+item,exact_model,qty,purpose,quote_cedis_CHECK,date_checked,supplier_CHECK
+Microcontroller board,ESP32 DevKit v1 (ESP32-WROOM-32 module),2,Main board plus one spare (pre-flashed),,,
+RFID reader,RC522 module 13.56 MHz (3.3 V only),2,Reads study tags. Spare included,,,
+Study tags,ISO 14443A MIFARE Classic 1K cards or key fobs,250,One per consenting student plus spares (CHECK class size),,,
+Real-time clock,DS3231 module with CR2032 coin cell,1,Offline time stamps,,,
+microSD module,SPI microSD breakout (check it accepts 3.3 V),1,Local storage,,,
+microSD card,8 to 16 GB Class 10,2,One in use and one spare,,,
+Power (option A recommended),USB power bank 5 V 10000 mAh with low-current mode (CHECK),1,Sealed power with built-in protection,,,
+Power (option B),18650 cell + protected TP4056 charger + very low dropout 3.3 V regulator (for example HT7333 or MCP1725),1,Only if the supervisor approves bare cells,,,
+Buzzer and LED,Active 3.3 V buzzer + 220 ohm resistor,1,Feedback to the student,,,
+Enclosure,Plastic box with a window for the reader,1,Protects the board and holds the reader flat,,,
+Wiring,Jumper wires or a perfboard,1 set,Connections,,,

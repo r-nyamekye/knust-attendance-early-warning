@@ -1,0 +1,5 @@
+# Optional. Only for the real L6 run (TabPFN v2). Needs a GPU runtime and a licence token.
+# CHECK: pin the exact package version you install, and select the v2 checkpoint explicitly (04_src/models.py).
+tabpfn>=2.1
+psutil>=5.9
+tabulate>=0.9
