@@ -2,7 +2,7 @@
 # Lines marked CHECK are confirmed with the supervisor before the first real run.
 # The margin, K, the test family and the label rule are FIXED before data. Never change them after results.
 
-mode: demo # demo = synthetic data and mock TabPFN. real = OULAD + KNUST data
+mode: real # demo = synthetic data and mock TabPFN. real = OULAD + KNUST data
 seed: 42 # baseline seed (as released)
 seeds: [11, 22, 33, 44, 55] # five seeds for every learned model
 
@@ -16,9 +16,9 @@ paths:
   figures: 06_results/figures
 
 oulad:
-  source_page: https://figshare.com/articles/dataset/OULAD_Open_University_Learning_Analytics_Dataset/5081998?file=8606371
-  zip_url: https://doi.org/10.6084/m9.figshare.5081998 # VERIFY on the source page
-  md5: CHECK # copy the MD5 printed on the OU page
+  source_page: https://doi.org/10.6084/m9.figshare.5081998
+  zip_url: https://ndownloader.figshare.com/files/8606371
+  md5: 7412686fd77cf0e0ee1e8c3e9b354308
   vle_chunk_rows: 2000000 # fits free Colab memory
   cutoffs: [14, 28] # day 14 = baseline fidelity, day 28 = KNUST week 4
   baseline_commit: c3f089a # pinned commit of the baseline code
