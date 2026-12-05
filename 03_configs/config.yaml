@@ -2,9 +2,9 @@
 # Lines marked CHECK are confirmed with the supervisor before the first real run.
 # The margin, K, the test family and the label rule are FIXED before data. Never change them after results.
 
-mode: demo                      # demo = synthetic data and mock TabPFN. real = OULAD + KNUST data
-seed: 42                        # baseline seed (as released)
-seeds: [11, 22, 33, 44, 55]     # five seeds for every learned model
+mode: demo # demo = synthetic data and mock TabPFN. real = OULAD + KNUST data
+seed: 42 # baseline seed (as released)
+seeds: [11, 22, 33, 44, 55] # five seeds for every learned model
 
 paths:
   raw: 02_data/raw
@@ -16,13 +16,13 @@ paths:
   figures: 06_results/figures
 
 oulad:
-  source_page: https://research.stem.open.ac.uk/ouanalyse/dataset/
-  zip_url: http://schools.stem.open.ac.uk/cdn/files/anonymisedData.zip   # VERIFY on the source page
-  md5: CHECK                    # copy the MD5 printed on the OU page
-  vle_chunk_rows: 2000000       # fits free Colab memory
-  cutoffs: [14, 28]             # day 14 = baseline fidelity, day 28 = KNUST week 4
-  baseline_commit: c3f089a      # pinned commit of the baseline code
-  published:                    # numbers printed in the baseline paper (Table 3, Section 4.5, README)
+  source_page: https://figshare.com/articles/dataset/OULAD_Open_University_Learning_Analytics_Dataset/5081998?file=8606371
+  zip_url: https://doi.org/10.6084/m9.figshare.5081998 # VERIFY on the source page
+  md5: CHECK # copy the MD5 printed on the OU page
+  vle_chunk_rows: 2000000 # fits free Colab memory
+  cutoffs: [14, 28] # day 14 = baseline fidelity, day 28 = KNUST week 4
+  baseline_commit: c3f089a # pinned commit of the baseline code
+  published: # numbers printed in the baseline paper (Table 3, Section 4.5, README)
     train_rows: 13910
     test_rows: 8527
     auc_lgbm: 0.789
@@ -34,45 +34,51 @@ oulad:
     fp_at_15: 203
   chronological_train: [2013B, 2013J, 2014B]
   chronological_test: [2014J]
-  k_share: 0.15                 # the baseline's workload, kept for the rebuild only
-  tabpfn_train_rows: 1000       # subsample per repeat. CHECK the pinned version's row limit
+  k_share: 0.15 # the baseline's workload, kept for the rebuild only
+  tabpfn_train_rows: 1000 # subsample per repeat. CHECK the pinned version's row limit
   tabpfn_repeats: 5
 
 knust:
-  prediction_week: 4            # primary
+  prediction_week: 4 # primary
   supporting_weeks: [6, 8]
-  sessions_per_week: 2          # CHECK with the lecturer
-  semester_start: CHECK         # first teaching day (YYYY-MM-DD)
-  class_size: 200               # ASSUMPTION until the course is chosen. CHECK
-  k_per_week: 20                # the advisor's weekly capacity K. CHECK with the advisor
-  k_sweep: [10, 20, 40]         # K/2, K, 2K
-  label_rule: "ca_total < ca_pass_line"   # CHECK the pass line with the lecturer
-  ca_pass_line: 50              # CHECK
-  event_floor: 30               # below this, no test verdict (descriptive only)
-  attendance_features: [attendance_rate, minutes_late_median, longest_absence_streak, days_since_last_attended]
-  record_features: [prior_cwa, quiz1_score]       # CHECK: the six features are fixed before data
+  sessions_per_week: 2 # CHECK with the lecturer
+  semester_start: CHECK # first teaching day (YYYY-MM-DD)
+  class_size: 200 # ASSUMPTION until the course is chosen. CHECK
+  k_per_week: 20 # the advisor's weekly capacity K. CHECK with the advisor
+  k_sweep: [10, 20, 40] # K/2, K, 2K
+  label_rule: "ca_total < ca_pass_line" # CHECK the pass line with the lecturer
+  ca_pass_line: 50 # CHECK
+  event_floor: 30 # below this, no test verdict (descriptive only)
+  attendance_features:
+    [
+      attendance_rate,
+      minutes_late_median,
+      longest_absence_streak,
+      days_since_last_attended,
+    ]
+  record_features: [prior_cwa, quiz1_score] # CHECK: the six features are fixed before data
   cv_folds: 5
   cv_repeats: 10
   learning_curve_shares: [0.0, 0.25, 0.5, 0.75]
-  lecturer_rule:                # L2. Written as one line before data. CHECK with the lecturer
+  lecturer_rule: # L2. Written as one line before data. CHECK with the lecturer
     text: "Flag a student who missed 2 or more of the first 6 sessions or scored below 50 on quiz 1"
     missed_sessions: 2
     first_sessions: 6
     quiz_cut: 50
 
-models:                         # the baseline's settings, never re-tuned
-  lgbm: {n_estimators: 100, learning_rate: 0.1, max_depth: 5}
-  lr: {C: 0.1, max_iter: 1000}
-  rf: {n_estimators: 100, max_depth: 10}
-  calibration: {method: sigmoid, cv: 5}
+models: # the baseline's settings, never re-tuned
+  lgbm: { n_estimators: 100, learning_rate: 0.1, max_depth: 5 }
+  lr: { C: 0.1, max_iter: 1000 }
+  rf: { n_estimators: 100, max_depth: 10 }
+  calibration: { method: sigmoid, cv: 5 }
   tabpfn:
-    backend: mock               # mock (demo, free, offline) or local (needs `pip install tabpfn` and TABPFN_TOKEN)
-    version: v2                 # pinned. Select explicitly. CHECK the package version in requirements-extra.txt
+    backend: mock # mock (demo, free, offline) or local (needs `pip install tabpfn` and TABPFN_TOKEN)
+    version: v2 # pinned. Select explicitly. CHECK the package version in requirements-extra.txt
 
 statistics:
   replicate_unit: student
   bootstrap_resamples: 2000
-  margin_students: 1            # one more at-risk student reached per list of K. FIXED. CHECK advisor agreement
-  equivalence_alpha: 0.05       # 90% interval for the two one-sided tests
-  family: [L1, L2, L2b, L3, L4, L5_matched, L6]   # Holm across these seven comparisons
+  margin_students: 1 # one more at-risk student reached per list of K. FIXED. CHECK advisor agreement
+  equivalence_alpha: 0.05 # 90% interval for the two one-sided tests
+  family: [L1, L2, L2b, L3, L4, L5_matched, L6] # Holm across these seven comparisons
   primary_comparison: L5_matched

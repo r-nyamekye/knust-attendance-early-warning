@@ -11,3 +11,5 @@
 | Sharing tier | Not redistributed. Scripts fetch it | Tier 1 summaries. Tier 2 feature file only for box-6 consenters |
 
 Log every download and every change below, with the date.
+
+- OULAD zip MD5 7412686fd77cf0e0ee1e8c3e9b354308, unzipped to 02_data/raw. Licence CC-BY 4.0 (Kuzilek et al., 2017).
